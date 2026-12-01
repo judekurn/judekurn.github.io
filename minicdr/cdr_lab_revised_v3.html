@@ -26,10 +26,11 @@ h1,h2{color:#2e7d32}.card,.stepbox{background:#f7f9fb;padding:16px;border-left:5
 <div class="stepbox">
 <h2>Step 2: Validate the Model</h2>
 <ul>
-<li>Locate the incorrect Trucost reference year.</li>
-<li>Identify the incorrectly connected edge (N5 should connect to N1, not N2).</li>
-<li>Look for any additional inconsistencies or modelling errors.</li>
+  <li><strong>Verify Nodes &amp; Links:</strong> Check that all 6 nodes (N1–N6) are present and every directed arrow connects the exact intended cause-and-effect pair (e.g., confirm N5 connects to N1, not N2).</li>
+  <li><strong>Audit Polarities (+ / −) &amp; Loops:</strong> Trace both R1 (Reinforcing) and B1 (Balancing) to verify that every link sign matches real-world logic—especially that Cup Hoarding (N6) −→ Circulating Stock (N5) carries a negative polarity.</li>
+  <li><strong>Test &amp; Fix Behavior:</strong> Run the Ripple Simulator with a positive surge and negative shock to confirm step-by-step propagation makes sense, and ask the AI to fix any layout, link, or logic errors you find.</li>
 </ul>
+
 </div>
 
 <div class="stepbox">
