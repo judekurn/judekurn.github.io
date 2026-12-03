@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 12 months at ASE: stewardship plan and KPIs</title>
+<style>
+:root{--ink:#14232B;--muted:#44565F;--paper:#F3F6F7;--card:#fff;--line:#C5D1D7;--teal:#0E5A66;--amber:#8A4B08;--amberbg:#FFF1D6}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#DCE4E7;color:var(--ink);font:20px/1.25 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;display:grid;grid-template-rows:44px 92px 1fr 168px;background:var(--paper)}
+.banner{background:var(--amberbg);border-bottom:2px solid #E2B56A;color:#5C3304;font-weight:600;display:flex;align-items:center;padding:0 32px}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 32px;gap:24px}
+h1{font:600 40px/1.1 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em}
+.stats{display:flex;gap:28px;align-items:center}
+.stat b{display:block;font-size:30px;line-height:1.05;color:var(--teal)}
+.stat span{color:var(--muted)}
+.sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;width:300px;margin-bottom:4px;background:#e4eaed}
+main{display:grid;grid-template-columns:1150px 1fr;gap:32px;padding:6px 32px 0;min-height:0}
+h2{font:600 28px/1.1 Georgia,serif;margin-bottom:6px}
+h3{font-weight:600;color:var(--muted);margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px 9px}
+.nm{font-weight:600;font-size:22px;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.basis{color:var(--muted);white-space:nowrap}
+.lad{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;gap:2px;padding:0 2px 1px}
+.lad i{flex:1;background:#E1E8EB;border-radius:2px}.lad i.on{background:var(--teal)}
+.chip{font:600 20px/1 inherit;font-family:inherit;padding:4px 10px;border-radius:13px;border:2px solid transparent;color:var(--ink);background:#E1E8EB;height:28px}
+button.chip{cursor:pointer;border-color:var(--ink)}
+button.chip:focus-visible,input:focus-visible,.tgl:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.s-contacted{background:#CFE5EB}.s-scoping{background:#9CCBD6}.s-confirmed{background:var(--teal);color:#fff}
+.s-delivered{background:var(--ink);color:#fff}.s-paused{background:#F2D49B}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.tile h4{font-size:22px;font-weight:600}
+.mrow{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;min-height:30px}
+.mrow big{font:600 26px/1 Georgia,serif;color:var(--teal);text-align:right}
+.mrow span{line-height:1.1}
+.act{color:var(--muted);margin-top:3px}
+.cur{margin-top:3px;font-weight:600}
+input[type=number]{width:70px;font:600 22px Georgia,serif;border:2px solid var(--ink);border-radius:4px;padding:0 4px;color:var(--teal)}
+.slots{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.slots b{color:var(--teal);font-size:26px}
+.warn{display:inline-block;margin-top:4px;background:var(--amberbg);color:#5C3304;border-radius:4px;padding:2px 8px;font-weight:600}
+footer{padding:6px 32px 12px}
+.tl{display:grid;grid-template-columns:repeat(8,1fr);border-top:3px solid var(--teal);margin-top:6px}
+.tl div{padding:8px 10px 0 0}.tl b{display:block;color:var(--teal)}
+.tools{display:flex;gap:10px;align-items:center}
+.tgl,.tools button{font:600 20px inherit;font-family:inherit;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:4px 12px;cursor:pointer}
+.hint{color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-right:10px}
+.tab.on{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+table{border-collapse:collapse;width:100%;margin-bottom:10px}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;line-height:1.15}
+th{font-weight:600;color:var(--muted);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+td.n{font:600 28px Georgia,serif;color:var(--teal)}
+td.ok{background:#CFE5EB;font-weight:700}
+.ctl{display:grid;grid-template-columns:1fr 84px;gap:6px 12px;align-items:center}
+.ctl input{width:84px}
+.out{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+.out b{color:var(--teal);font:600 30px Georgia,serif;margin-right:14px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:3px solid var(--teal);padding-top:6px}
+.who b{display:block;color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="banner" id="banner">Planning targets, not results. No partner has committed to ASE; relationships shown are existing contacts. Numeric targets are placeholders.</div>
+  <header>
+    <h1>First 12 months at ASE: stewardship plan and KPIs</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main>
+    <section id="panelA"></section>
+    <section id="panelB"></section>
+  </main>
+  <footer id="panelC"></footer>
+</div>
+
+<script>
+/* ===== All content lives here. Edit this object, or use Edit mode in the page. ===== */
+const DATA = {
+  statuses: ["Target","Contacted","Scoping","Confirmed","Delivered","Paused"],
+  noRelationship: ["None yet","Prior talk, stalled"],
+  groups: [
+    {title:"Government agencies (Singapore)", partners:[
+      {id:"mnd", name:"MND", basis:"Active (SMU course)", status:"Target"},
+      {id:"ura", name:"URA", basis:"Prior (ex-MND)", status:"Target"},
+      {id:"nparks", name:"NParks", basis:"Prior (ex-MND)", status:"Target"},
+      {id:"jtc", name:"JTC", basis:"Prior (ex-MND)", status:"Target"},
+      {id:"sportsg", name:"Sport Singapore", basis:"None yet", status:"Target"},
+      {id:"nea", name:"NEA", basis:"None yet", status:"Target"}]},
+    {title:"Private sector", partners:[
+      {id:"arup", name:"Arup", basis:"Professional network", status:"Target"},
+      {id:"ramboll", name:"Ramboll", basis:"Professional network", status:"Target"},
+      {id:"accenture", name:"Accenture", basis:"Professional network", status:"Target"},
+      {id:"sjg", name:"Surbana Jurong Group", basis:"Professional network", status:"Target"}]},
+    {title:"Social enterprises and community partners", partners:[
+      {id:"circular", name:"The Circular Classroom, SG", basis:"Guest lecturers", status:"Target"},
+      {id:"mycelia", name:"Team Mycelia, Indonesia", basis:"Personal network", status:"Target"},
+      {id:"earthco", name:"Earth Company", basis:"Prior (SMU-XO, Bali)", status:"Target"},
+      {id:"ylp", name:"Yayasan Lima Pilar", basis:"Prior (SMU-XO, Bali)", status:"Target"}]},
+    {title:"Funder and internal", partners:[
+      {id:"island", name:"The Island Foundation", basis:"Prior talk, stalled", status:"Target"},
+      {id:"ntuso", name:"NTU Sustainability Office", basis:"None yet", status:"Target"}]}
+  ],
+  /* PLACEHOLDER values: replace with ASE numbers */
+  kpis: [
+    {id:"intake", title:"Intake", activity:"Info sessions for January intake", metrics:[
+      {id:"events", value:3, label:"outreach events"}]},
+    {id:"pastoral", title:"Pastoral care", activity:"Check-ins, mentorship, English circle", metrics:[
+      {id:"checkins", value:40, label:"check-ins held"},
+      {id:"pairs", value:10, label:"mentorship pairs"},
+      {id:"circle", value:6, label:"English circle sessions"}]},
+    {id:"competence", title:"Competence", activity:"Portfolio milestone, showcase", metrics:[
+      {id:"portfolios", value:20, label:"portfolios by month 6"}]},
+    {id:"capstones", title:"Capstones", activity:"Partner briefing, scoping", derived:true, metrics:[
+      {id:"topics", value:6, label:"topics confirmed"}]},
+    {id:"employ", title:"Employability", activity:"CV, interview, employer events", metrics:[
+      {id:"interviews", value:15, label:"interviews secured"},
+      {id:"offers", value:5, label:"offers received"},
+      {id:"workshops", value:3, label:"career workshops"},
+      {id:"employers", value:3, label:"employer events"}]},
+    {id:"alumni", title:"Alumni", activity:"Mentoring, interview and CV sessions", metrics:[
+      {id:"engaged", value:10, label:"alumni engaged"},
+      {id:"aevents", value:3, label:"alumni events organised"}]}
+  ],
+  slots: {available:6, planned:8},
+  /* Handover projection assumptions. PLACEHOLDER: change in the page or here. */
+  proj: {intake:25, intakes:2, volunteer:30, studentTeam:5, rate:25, alumniTeam:4, circles:6, mentorship:2, alumniEvents:6, alwaysMe:5},
+  timeline: [
+    ["Month 0","Orientation and peer mentorship matching"],
+    ["Month 3","Check-ins and mid-semester support"],
+    ["Month 6","Portfolio showcase and partner briefing"],
+    ["Months 6–12","Capstone scoping with partners"],
+    ["Months 6–12","Career workshops and employer events"],
+    ["Month 9","Alumni sessions: mentoring, interviews, CV"],
+    ["Month 12","Second showcase"],
+    ["Ongoing","English circle; outreach for January intake"]
+  ]
+};
+/* ===== End of content ===== */
+
+const KEY = "ase-dashboard-v1";
+const S = JSON.parse(JSON.stringify(DATA));
+let edit = false, focusId = null, view = "plan";
+const COL = {Target:"#AEBFC7",Contacted:"#7FB5C2",Scoping:"#3E8A9A",Confirmed:"#0E5A66",Delivered:"#14232B",Paused:"#E2B56A"};
+const $ = id => document.getElementById(id);
+const allP = () => S.groups.flatMap(g => g.partners);
+
+function load(){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY) || "null"); if(!o) return;
+    allP().forEach(p => { if(o.status && S.statuses.includes(o.status[p.id])) p.status = o.status[p.id]; });
+    S.kpis.forEach(k => k.metrics.forEach(m => { const v = o.targets && o.targets[k.id + "." + m.id]; if(typeof v === "number") m.value = v; }));
+    if(o.proj) Object.keys(S.proj).forEach(k => { if(typeof o.proj[k] === "number") S.proj[k] = o.proj[k]; });
+    if(o.slots && typeof o.slots.available === "number" && typeof o.slots.planned === "number") S.slots = o.slots;
+  }catch(e){}
+}
+function snapshot(){
+  const status = {}, targets = {};
+  allP().forEach(p => status[p.id] = p.status);
+  S.kpis.forEach(k => k.metrics.forEach(m => targets[k.id + "." + m.id] = m.value));
+  return {status, targets, slots:S.slots, proj:S.proj};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(snapshot())); }catch(e){} }
+
+function chip(p){
+  const cls = "chip s-" + p.status.toLowerCase();
+  return edit
+    ? `<button class="${cls}" data-chip="${p.id}" title="Click: next status. Shift+click: previous.">${p.status}</button>`
+    : `<span class="${cls}">${p.status}</span>`;
+}
+function ladder(p){
+  const i = S.statuses.indexOf(p.status), n = i > 0 && i < 5 ? i : (i === 5 ? 0 : 0);
+  return `<div class="lad">${[1,2,3,4].map(k => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</div>`;
+}
+
+function render(){
+  const P = allP(), N = P.length;
+  const rel = P.filter(p => !S.noRelationship.includes(p.basis)).length;
+  const done = P.filter(p => p.status === "Confirmed" || p.status === "Delivered").length;
+  const capT = S.kpis.find(k => k.id === "capstones").metrics[0].value;
+  const counts = S.statuses.map(s => [s, P.filter(p => p.status === s).length]).filter(c => c[1] > 0);
+  const J = S.proj;
+  const tabs = `<div class="tabs"><button class="tab${view === "plan" ? " on" : ""}" data-view="plan">Plan view</button><button class="tab${view === "handover" ? " on" : ""}" data-view="handover">Handover view</button></div>`;
+  const tools = `<div class="tools">${tabs}${view === "plan" ? `<button class="tgl" id="tgl">${edit ? "Present mode" : "Edit mode"}</button>${edit ? '<button id="exp">Export JSON</button><button id="rst">Reset</button>' : ""}` : ""}</div>`;
+
+  if(view === "plan"){
+    $("banner").textContent = "Planning targets, not results. No partner has committed to ASE; relationships shown are existing contacts. Numeric targets are placeholders.";
+    $("stats").innerHTML =
+      `<div><div class="sbar" role="img" aria-label="Partners by status">${counts.map(c => `<i style="flex:${c[1]};background:${COL[c[0]]}"></i>`).join("")}</div><span>${counts.map(c => c[0] + " " + c[1]).join(", ")}</span></div>
+       <div class="stat"><b>${rel} of ${N}</b><span>Existing relationships</span></div>
+       <div class="stat"><b>${done} of ${capT}</b><span>Capstone topics confirmed</span></div>${tools}`;
+
+    $("panelA").innerHTML = `<h2>Capstone pipeline, month 6 onward</h2>` + S.groups.map(g =>
+      `<h3>${g.title}</h3><div class="grid">${g.partners.map(p =>
+        `<div class="card"><div class="nm">${p.name}</div><div class="row"><span class="basis">${p.basis}</span>${chip(p)}</div>${ladder(p)}</div>`).join("")}</div>`).join("")
+      + (edit ? `<p class="hint" style="margin-top:6px">Click a status to advance it. Shift+click goes back. Enter and Shift+Enter work from the keyboard.</p>` : "");
+
+    const sl = S.slots, short = sl.planned > sl.available;
+    $("panelB").innerHTML = `<h2>KPI scorecard</h2><div class="kgrid">` + S.kpis.map(k => {
+      const rows = k.metrics.map(m => {
+        const val = edit ? `<input type="number" min="0" data-m="${k.id}.${m.id}" value="${m.value}" aria-label="${k.title}: ${m.label}">` : `<big>${m.value}</big>`;
+        return `<div class="mrow">${val}<span>${m.label}</span></div>`;
+      }).join("");
+      const cur = k.derived ? `Current: ${done} confirmed (from pipeline)` : "Current: to be measured";
+      return `<div class="tile"><h4>${k.title}</h4>${rows}<div class="act">${k.activity}</div><div class="cur">${cur}</div></div>`;
+    }).join("") + `</div>
+    <div class="slots"><b>Capstone supervision slots</b><br>
+      Available ${edit ? `<input type="number" min="0" data-slot="available" value="${sl.available}" aria-label="Available slots">` : `<b>${sl.available}</b>`}
+      &nbsp; Planned ${edit ? `<input type="number" min="0" data-slot="planned" value="${sl.planned}" aria-label="Planned projects">` : `<b>${sl.planned}</b>`}
+      ${short ? `<br><span class="warn">Add co-supervisors or industry mentors</span>` : ""}</div>`;
+
+    $("panelC").innerHTML = `<h2>Activity plan, month 0 to 12 and ongoing</h2><div class="tl">${S.timeline.map(t => `<div><b>${t[0]}</b>${t[1]}</div>`).join("")}</div>`;
+  } else {
+    const yearly = J.intake * J.intakes, studEl = J.circles + J.mentorship, tot = studEl + J.alumniEvents + J.alwaysMe;
+    const vol = Math.round(yearly * J.volunteer / 100), sc = Math.floor(vol / J.studentTeam);
+    const yrs = [1,2,3].map(y => {
+      const pool = (y - 1) * yearly, ret = Math.round(pool * J.rate / 100), acap = Math.floor(ret / J.alumniTeam);
+      const aw = Math.min(acap, J.alumniEvents), st = Math.min(sc, studEl);
+      const al = aw + Math.min(acap - aw, studEl - st);
+      return {y, pool, ret, st, al, gap: tot - st - al};
+    });
+    const need = y => { const pool = (y - 1) * yearly; return pool ? Math.ceil(100 * J.alumniEvents * J.alumniTeam / pool) : null; };
+    const f = n => n === null ? "n/a" : (n > 100 ? "over 100%" : n + "%");
+    const capAt = (y, r) => Math.floor(Math.round((y - 1) * yearly * r / 100) / J.alumniTeam);
+
+    $("banner").textContent = "Illustrative projection from stated assumptions, not observed data. Change the assumptions on the right to test them.";
+    $("stats").innerHTML =
+      `<div class="stat"><b>${yrs.map(r => r.gap).join(" → ")}</b><span>Events I cover, Year 1 to 3</span></div>
+       <div class="stat"><b>${f(need(3))}</b><span>Return rate needed by Year 3</span></div>${tools}`;
+
+    $("panelA").innerHTML = `<h2>Who leads the ${tot} events a year, Year 1 to 3</h2>
+      <table><tr><th>Year</th><th>Graduates so far</th><th>Returning alumni</th><th>Led by students</th><th>Led by alumni</th><th>Covered by me or partners</th><th>Events a year</th></tr>
+      ${yrs.map(r => `<tr><td>Year ${r.y}</td><td class="n">${r.pool}</td><td class="n">${r.ret}</td><td class="n">${r.st}</td><td class="n">${r.al}</td><td class="n">${r.gap}</td><td class="n">${tot}</td></tr>`).join("")}</table>
+      <h2 style="margin-top:12px">Alumni workshops possible, by return rate</h2>
+      <table><tr><th>Return rate</th>${[2,3,4].map(y => `<th>Year ${y}${y === 4 ? " (beyond plan)" : ""}<br>${(y - 1) * yearly} graduates</th>`).join("")}</tr>
+      ${[10,15,20,25,30,40,50].map(r => `<tr><td>${r}%</td>${[2,3,4].map(y => { const c = capAt(y, r), ok = c >= J.alumniEvents; return `<td class="${ok ? "ok" : ""}">${c}${ok ? " ✓" : ""}</td>`; }).join("")}</tr>`).join("")}</table>
+      <p class="hint">A ✓ means the ${J.alumniEvents} alumni workshops a year are covered.</p>`;
+
+    const inp = (key, label, min) => `<label for="p_${key}">${label}</label><input id="p_${key}" type="number" min="${min}" data-p="${key}" value="${J[key]}">`;
+    $("panelB").innerHTML = `<h2>Assumptions</h2><div class="tools" style="margin-bottom:8px"><button class="tab${J.intake === 25 ? " on" : ""}" data-intake="25">Current cohort (25)</button><button class="tab${J.intake === 40 ? " on" : ""}" data-intake="40">Target cohort (40)</button></div><div class="ctl">
+      ${inp("intake", "Students per intake", 1)}${inp("intakes", "Intakes per year", 1)}
+      ${inp("volunteer", "Students who volunteer to lead (%)", 0)}${inp("studentTeam", "Students needed per event", 1)}
+      ${inp("rate", "Graduates who return to help (%)", 0)}${inp("alumniTeam", "Alumni needed per event", 1)}
+      ${inp("circles", "English circle sessions a year", 0)}${inp("mentorship", "Peer mentorship programmes a year", 0)}
+      ${inp("alumniEvents", "Alumni workshops a year", 0)}${inp("alwaysMe", "Events I always lead (orientation, employer)", 0)}</div>
+      <div class="out">Return rate needed for ${J.alumniEvents} alumni workshops<br><b>Year 2: ${f(need(2))}</b><b>Year 3: ${f(need(3))}</b></div>
+      <div class="out">Student-led ceiling<br><b>${Math.min(sc, studEl)} of ${studEl} events</b>${vol} volunteers ÷ ${J.studentTeam} per event</div>
+      <p class="hint" style="margin-top:8px">Assumes one event per person a year, alumni return in proportion to graduates, spare alumni cover unfilled student events, and no drop-off. Assumptions, not observations.</p>`;
+
+    $("panelC").innerHTML = `<h2>Who leads, Year 1 to 3</h2><div class="who">${yrs.map(r =>
+      `<div><b>Year ${r.y}</b>Students ${r.st}, alumni ${r.al}, me or partners ${r.gap} of ${tot}</div>`).join("")}</div>`;
+  }
+
+  if(focusId){ const el = document.querySelector(`[data-chip="${focusId}"]`); if(el) el.focus(); }
+}
+
+function step(id, d){
+  const p = allP().find(x => x.id === id), n = S.statuses.length;
+  p.status = S.statuses[(S.statuses.indexOf(p.status) + d + n) % n];
+  focusId = id; save(); render();
+}
+document.addEventListener("click", e => {
+  const ib = e.target.closest("[data-intake]");
+  if(ib){ S.proj.intake = Number(ib.dataset.intake); save(); render(); return; }
+  const v = e.target.closest("[data-view]");
+  if(v){ view = v.dataset.view; edit = false; focusId = null; render(); return; }
+  const c = e.target.closest("[data-chip]");
+  if(c && edit){ step(c.dataset.chip, e.shiftKey ? -1 : 1); return; }
+  const t = e.target.closest("#tgl");
+  if(t){ edit = !edit; focusId = null; render(); $("tgl").focus(); return; }
+  if(e.target.id === "rst"){ try{ localStorage.removeItem(KEY); }catch(_){} Object.assign(S, JSON.parse(JSON.stringify(DATA))); render(); return; }
+  if(e.target.id === "exp"){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot(), null, 2)], {type:"application/json"}));
+    a.download = "ase-dashboard.json"; a.click(); URL.revokeObjectURL(a.href);
+  }
+});
+document.addEventListener("change", e => {
+  const k = e.target.dataset.m, s = e.target.dataset.slot, v = Math.max(0, Number(e.target.value) || 0);
+  if(k){ const [a, b] = k.split("."); S.kpis.find(x => x.id === a).metrics.find(m => m.id === b).value = v; }
+  else if(s) S.slots[s] = v;
+  else if(e.target.dataset.p){ const p = e.target.dataset.p; S.proj[p] = ["rate","volunteer"].includes(p) ? Math.min(100, v) : (["circles","mentorship","alumniEvents","alwaysMe"].includes(p) ? v : Math.max(1, v)); }
+  else return;
+  save(); render();
+});
+function fit(){ const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener("resize", fit);
+load(); fit(); render();
+</script>
+</body>
+</html>
