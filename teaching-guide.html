@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Teaching Guide: Using the Create–Destroy–Recreate (CDR) Workflow in the Generative AI Era</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        alabaster: '#F8FAFC',
+                        create: {
+                            DEFAULT: '#137333',
+                            light: '#E6F4EA',
+                            border: '#1E8E3E',
+                            dark: '#0D5224'
+                        },
+                        destroy: {
+                            DEFAULT: '#C5221F',
+                            light: '#FCE8E6',
+                            border: '#D93025',
+                            dark: '#991B1B'
+                        },
+                        recreate: {
+                            DEFAULT: '#1967D2',
+                            light: '#E8F0FE',
+                            border: '#1A73E8',
+                            dark: '#174EA6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+            }
+            .shadow-sm, .shadow-md {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand -->
+                <a href="#overview" class="flex items-center gap-2.5 shrink-0">
+                    <div class="flex items-center gap-1 bg-slate-900 text-white px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold tracking-tight">
+                        <span class="text-emerald-400">C</span><span class="text-slate-400">·</span><span class="text-rose-400">D</span><span class="text-slate-400">·</span><span class="text-blue-400">R</span>
+                    </div>
+                    <span class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">
+                        CDR Faculty Teaching Guide
+                    </span>
+                </a>
+
+                <!-- Quick Jump Links -->
+                <nav class="flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium text-slate-600">
+                    <a href="#overview" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">Overview</a>
+                    <a href="#part1" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">Part 1</a>
+                    <a href="#part2" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">Part 2</a>
+                    <a href="#part3" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">Part 3</a>
+                    <a href="#part4" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">Part 4</a>
+                    <a href="#references" class="px-2.5 sm:px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0">References</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO & OVERVIEW SECTION -->
+        <section id="overview" class="border-b border-slate-200 bg-white py-10 sm:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Title -->
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+                    Faculty Teaching Guide: Using the Create–Destroy–Recreate (CDR) Workflow in the Generative AI Era
+                </h1>
+
+                <!-- Metadata Badges -->
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 mb-8">
+                    <div class="rounded-xl bg-slate-100 border border-slate-200 px-4 py-2.5 text-xs sm:text-sm text-slate-800">
+                        <strong class="font-bold text-slate-900">Audience:</strong> University Faculty, Course Coordinators, and Teaching Assistants
+                    </div>
+                    <div class="rounded-xl bg-purple-50 border border-purple-200 px-4 py-2.5 text-xs sm:text-sm text-slate-800">
+                        <strong class="font-bold text-purple-950">Purpose:</strong> A practical, discipline-agnostic guide for integrating generative AI into coursework to strengthen—rather than bypass—student critical thinking.
+                    </div>
+                </div>
+
+                <!-- Overview: Moving Beyond AI Policing -->
+                <div class="rounded-2xl bg-alabaster border border-slate-200 p-6 sm:p-8 mb-8">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">
+                        Overview: Moving Beyond AI Policing
+                    </h2>
+                    <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <p>
+                            Across higher education, instructors face a familiar dilemma: banning generative AI is increasingly unenforceable, while permitting it under vague "cite your prompts" rules often leads to passive cognitive offloading.
+                        </p>
+                        <p>
+                            Developed by sustainability and systems scientist <strong>Dr. Jude H. Kurniawan</strong> (National University of Singapore / Singapore Management University), the <strong>Create–Destroy–Recreate (CDR)</strong> workflow offers a structured solution. Instead of treating AI output as a student's final submission, CDR uses AI to rapidly generate a flawed initial prototype—an object of inquiry—that students must systematically audit, break, and rebuild using verified disciplinary knowledge.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual 3-Step Horizontal Flow Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                    <!-- 1. CREATE -->
+                    <div class="rounded-2xl border-2 border-create-border bg-create-light/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-create text-white mb-2.5">
+                                1. CREATE
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Manual Blueprint → AI Rapid Prototype</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Map out logic manually on paper first, then instruct an LLM to rapidly generate a flawed initial prototype—an object of inquiry.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. DESTROY -->
+                    <div class="rounded-2xl border-2 border-destroy-border bg-destroy-light/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-destroy text-white mb-2.5">
+                                2. DESTROY
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Human-in-the-Loop Audit &amp; Stress-Test</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Systematically audit, break, and stress-test the AI-generated prototype against hard disciplinary Ground Truth standards.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. RECREATE -->
+                    <div class="rounded-2xl border-2 border-recreate-border bg-recreate-light/70 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block font-mono text-xs font-bold uppercase px-2.5 py-1 rounded bg-recreate text-white mb-2.5">
+                                3. RECREATE
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Evidence-Based Reconstruction</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Rebuild the work using verified disciplinary knowledge, documenting trade-offs and provenance (<code class="font-mono text-xs font-bold">[AI]</code>, <code class="font-mono text-xs font-bold">[Source]</code>, <code class="font-mono text-xs font-bold">[Student]</code>).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PART 1: WHY IT WORKS — THE PEDAGOGICAL & THEORETICAL FOUNDATION -->
+        <section id="part1" class="py-12 sm:py-16 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+                    Part 1: Why It Works — The Pedagogical &amp; Theoretical Foundation
+                </h2>
+
+                <!-- 1. Reconceptualising Bloom's Revised Taxonomy -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">
+                        1. Reconceptualising Bloom’s Revised Taxonomy
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+                        Traditional course design treats Bloom’s Revised Taxonomy as a slow, bottom-up ladder (Remember → Understand → Apply → Analyse → Evaluate → Create), withholding creation until the end of the term. CDR flips this dynamic for the AI era:
+                    </p>
+
+                    <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed mb-8">
+                        <li class="p-4 rounded-xl bg-alabaster border border-slate-200">
+                            <strong class="text-slate-900">Creation as the Entry Point (Reversing the Ladder):</strong> Students use AI early in the learning cycle to generate an initial working model or draft. Rather than acting as a summative reward, this initial creation serves as the starting line for critical inquiry.
+                        </li>
+                        <li class="p-4 rounded-xl bg-alabaster border border-slate-200">
+                            <strong class="text-slate-900">Recursive Cognitive Mobilisation:</strong> Iterative creation does not bypass lower-order thinking; it repeatedly pulls students downward through Remembering, Understanding, Applying, Analysing, and Evaluating. When students discover a flaw during the Destroy phase, they are forced back into foundational readings, formulas, and analytical frameworks to diagnose and fix it.
+                        </li>
+                        <li class="p-4 rounded-xl bg-alabaster border border-slate-200">
+                            <strong class="text-slate-900">Artefact Creation vs. Cognitive Creation:</strong> CDR draws a hard line between producing a digital artefact (code, layout, or boilerplate prose that an LLM can generate in seconds) and cognitive creation (human knowledge synthesis, falsification, and epistemic agency). Assessment targets the latter.
+                        </li>
+                    </ul>
+
+                    <!-- TWO BLOOM'S TAXONOMY SVG FIGURES SIDE-BY-SIDE -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                        
+                        <!-- FIGURE 1 (LEFT): Proposed CDR conceptual extension of Revised Bloom's Taxonomy -->
+                        <figure class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+                            <div class="w-full overflow-x-auto">
+                                <svg viewBox="0 0 560 650" class="w-full h-auto block mx-auto" role="img" aria-label="Proposed CDR conceptual extension of Revised Bloom's Taxonomy">
+                                    <defs>
+                                        <marker id="arrow-grey-right" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#80868b"/>
+                                        </marker>
+                                        <marker id="arrow-grey-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#80868b"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Outer Purple Rounded Box for CREATE -->
+                                    <rect x="8" y="8" width="544" height="422" rx="14" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.2"/>
+
+                                    <!-- Header inside Purple Box -->
+                                    <text x="280" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="800" fill="#8b5cf6" letter-spacing="0.5">CREATE</text>
+                                    <text x="280" y="59" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#5f6368">Bloom's highest cognitive process category</text>
+
+                                    <!-- ROW 1: Create -> Destroy -> Recreate -->
+                                    <g>
+                                        <rect x="28" y="76" width="146" height="52" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.8"/>
+                                        <text x="101" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#137333">Create</text>
+                                        <line x1="174" y1="102" x2="207" y2="102" stroke="#80868b" stroke-width="1.8"/>
+                                        <rect x="207" y="76" width="146" height="52" rx="10" fill="#fce8e6" stroke="#d93025" stroke-width="1.8"/>
+                                        <text x="280" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#c5221f">Destroy</text>
+                                        <line x1="353" y1="102" x2="383" y2="102" stroke="#80868b" stroke-width="1.8" marker-end="url(#arrow-grey-right)"/>
+                                        <rect x="386" y="76" width="146" height="52" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.8"/>
+                                        <text x="459" y="108" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1967d2">Recreate</text>
+                                    </g>
+
+                                    <!-- Iteration 1 Connector -->
+                                    <g>
+                                        <rect x="188" y="140" width="184" height="26" rx="6" fill="#f1f3f4"/>
+                                        <path d="M 459 128 L 459 153 L 101 153 L 101 178" fill="none" stroke="#80868b" stroke-width="1.8" marker-end="url(#arrow-grey-down)"/>
+                                        <text x="280" y="158" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202124">Further iteration</text>
+                                    </g>
+
+                                    <!-- ROW 2: Create -> Destroy -> Recreate -->
+                                    <g>
+                                        <rect x="28" y="182" width="146" height="52" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.8"/>
+                                        <text x="101" y="214" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#137333">Create</text>
+                                        <line x1="174" y1="208" x2="207" y2="208" stroke="#80868b" stroke-width="1.8"/>
+                                        <rect x="207" y="182" width="146" height="52" rx="10" fill="#fce8e6" stroke="#d93025" stroke-width="1.8"/>
+                                        <text x="280" y="214" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#c5221f">Destroy</text>
+                                        <line x1="353" y1="208" x2="383" y2="208" stroke="#80868b" stroke-width="1.8" marker-end="url(#arrow-grey-right)"/>
+                                        <rect x="386" y="182" width="146" height="52" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.8"/>
+                                        <text x="459" y="214" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1967d2">Recreate</text>
+                                    </g>
+
+                                    <!-- Iteration 2 Connector -->
+                                    <g>
+                                        <rect x="188" y="246" width="184" height="26" rx="6" fill="#f1f3f4"/>
+                                        <path d="M 459 234 L 459 259 L 101 259 L 101 284" fill="none" stroke="#80868b" stroke-width="1.8" marker-end="url(#arrow-grey-down)"/>
+                                        <text x="280" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#202124">Further iteration</text>
+                                    </g>
+
+                                    <!-- ROW 3: Create -> Destroy -> Recreate -->
+                                    <g>
+                                        <rect x="28" y="288" width="146" height="52" rx="10" fill="#e6f4ea" stroke="#1e8e3e" stroke-width="1.8"/>
+                                        <text x="101" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#137333">Create</text>
+                                        <line x1="174" y1="314" x2="207" y2="314" stroke="#80868b" stroke-width="1.8"/>
+                                        <rect x="207" y="288" width="146" height="52" rx="10" fill="#fce8e6" stroke="#d93025" stroke-width="1.8"/>
+                                        <text x="280" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#c5221f">Destroy</text>
+                                        <line x1="353" y1="314" x2="383" y2="314" stroke="#80868b" stroke-width="1.8" marker-end="url(#arrow-grey-right)"/>
+                                        <rect x="386" y="288" width="146" height="52" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.8"/>
+                                        <text x="459" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1967d2">Recreate</text>
+                                    </g>
+
+                                    <!-- Footer inside Purple Box -->
+                                    <text x="280" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#5f6368">Progressive knowledge reconstruction</text>
+
+                                    <!-- 5 Horizontal Stacked Bloom Bars Below -->
+                                    <rect x="8" y="438" width="544" height="33" rx="6" fill="#edf2fe"/>
+                                    <text x="280" y="459" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1967d2" letter-spacing="0.4">EVALUATE</text>
+
+                                    <rect x="8" y="477" width="544" height="33" rx="6" fill="#e6f4f1"/>
+                                    <text x="280" y="498" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#00796b" letter-spacing="0.4">ANALYSE</text>
+
+                                    <rect x="8" y="516" width="544" height="33" rx="6" fill="#eef4e6"/>
+                                    <text x="280" y="537" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#558b2f" letter-spacing="0.4">APPLY</text>
+
+                                    <rect x="8" y="555" width="544" height="33" rx="6" fill="#f7ede8"/>
+                                    <text x="280" y="576" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#b05a19" letter-spacing="0.4">UNDERSTAND</text>
+
+                                    <rect x="8" y="594" width="544" height="33" rx="6" fill="#f0f2f5"/>
+                                    <text x="280" y="615" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#5c6c7c" letter-spacing="0.4">REMEMBER</text>
+                                </svg>
+                            </div>
+                            <figcaption class="mt-3 pt-2.5 border-t border-slate-200 text-xs text-slate-600">
+                                Proposed CDR conceptual extension of Revised Bloom's Taxonomy, rather than the original taxonomy itself.
+                            </figcaption>
+                        </figure>
+
+                        <!-- FIGURE 2 (RIGHT): Your proposed conceptualisation of Bloom's Create through CDR -->
+                        <figure class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+                            <div class="w-full overflow-x-auto flex-1 flex items-center">
+                                <svg viewBox="0 0 560 560" class="w-full h-auto block mx-auto" role="img" aria-label="Your proposed conceptualisation of Bloom's Create through CDR">
+                                    <!-- Outer Lavender-Tinted Rounded Box -->
+                                    <rect x="14" y="14" width="532" height="532" rx="26" fill="#faf5ff" stroke="#8b5cf6" stroke-width="2.6"/>
+
+                                    <!-- Top Titles -->
+                                    <text x="280" y="58" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="25" font-weight="800" fill="#8b5cf6" letter-spacing="0.5">CREATE</text>
+                                    <text x="280" y="88" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="500" fill="#111827">Integrative creative cognition</text>
+
+                                    <!-- 5 Outer Cognitive Process Pills -->
+                                    <rect x="208" y="132" width="144" height="56" rx="12" fill="#e5e7eb" stroke="#5c6c7c" stroke-width="1.8"/>
+                                    <rect x="370" y="228" width="144" height="56" rx="12" fill="#f3e5dd" stroke="#b05a19" stroke-width="1.8"/>
+                                    <rect x="308" y="386" width="144" height="56" rx="12" fill="#e9efdf" stroke="#558b2f" stroke-width="1.8"/>
+                                    <rect x="108" y="386" width="144" height="56" rx="12" fill="#dfeceb" stroke="#00796b" stroke-width="1.8"/>
+                                    <rect x="46" y="228" width="144" height="56" rx="12" fill="#e2ebfc" stroke="#1967d2" stroke-width="1.8"/>
+
+                                    <!-- Center Circle: Iterative CDR -->
+                                    <circle cx="280" cy="296" r="70" fill="#ede0fc" stroke="#8b5cf6" stroke-width="2"/>
+
+                                    <!-- Radial Dashed Lines -->
+                                    <line x1="280" y1="296" x2="280" y2="160" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+                                    <line x1="280" y1="296" x2="442" y2="256" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+                                    <line x1="280" y1="296" x2="380" y2="414" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+                                    <line x1="280" y1="296" x2="180" y2="414" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+                                    <line x1="280" y1="296" x2="118" y2="256" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+                                    <!-- Node Labels -->
+                                    <text x="280" y="166" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#5c6c7c">Remember</text>
+                                    <text x="442" y="262" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#b05a19">Understand</text>
+                                    <text x="380" y="420" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#558b2f">Apply</text>
+                                    <text x="180" y="420" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#00796b">Analyse</text>
+                                    <text x="118" y="262" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1967d2">Evaluate</text>
+
+                                    <!-- Center Circle Text -->
+                                    <text x="280" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="700" fill="#8b5cf6">Iterative</text>
+                                    <text x="280" y="304" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800" fill="#8b5cf6">CDR</text>
+                                    <text x="280" y="328" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#111827">Knowledge synthesis</text>
+
+                                    <!-- Bottom Caption inside Frame -->
+                                    <text x="280" y="492" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#111827">Repeated mobilisation of cognitive processes</text>
+                                    <text x="280" y="516" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#111827">rather than bypassing them</text>
+                                </svg>
+                            </div>
+                            <figcaption class="mt-3 pt-2.5 border-t border-slate-200 text-xs text-slate-600">
+                                Your proposed conceptualisation of Bloom's Create through CDR.
+                            </figcaption>
+                        </figure>
+
+                    </div>
+                </div>
+
+                <!-- 2. Protecting "Automaticity" and Preventing Skill Erosion -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">
+                        2. Protecting "Automaticity" and Preventing Skill Erosion
+                    </h3>
+                    <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <p>
+                            Associate Director of MIT Teaching + Learning Lab, <strong>Dr. Lourdes Alemán</strong> (<a href="https://www.youtube.com/watch?v=514jG3jEnRA" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:text-blue-800 underline underline-offset-2 font-medium">https://www.youtube.com/watch?v=514jG3jEnRA</a>) warns against three risks of premature AI use: <span class="font-semibold text-rose-800 bg-rose-50 px-1.5 py-0.5 rounded">never-skilling</span> (failing to build foundational mastery), <span class="font-semibold text-amber-900 bg-amber-50 px-1.5 py-0.5 rounded">mis-skilling</span> (adopting AI errors and biases), and <span class="font-semibold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded">de-skilling</span> (eroding analytical vigilance).
+                        </p>
+                        <p class="p-4 sm:p-5 rounded-xl bg-create-light/70 border border-create-border/50 text-slate-800">
+                            Alemán emphasizes that learners must first build <strong>automaticity</strong>, which means internalizing core rules and procedures through unassisted practice so foundational tasks do not overload working memory. CDR safeguards automaticity by requiring students to map out their logic manually on paper before prompting an LLM, ensuring they possess the baseline competence needed to act as critical evaluators rather than passive consumers of AI outputs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: STEP-BY-STEP CLASSROOM IMPLEMENTATION -->
+        <section id="part2" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+                    Part 2: Step-by-Step Classroom Implementation
+                </h2>
+
+                <!-- Ground Rule for Your Syllabus -->
+                <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 shadow-sm mb-10">
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-bold text-emerald-400">
+                            Ground Rule for Your Syllabus
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
+                            Establish one clear rule on Day 1: <strong>"AI generates drafts; you own the logic."</strong> State explicitly that students receive zero marks for the visual polish of an AI-generated artefact. Grades are awarded strictly for domain reasoning, error detection, and evidence-based reconstruction.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 1: Prepare Your "Ground Truth" (Before Class) -->
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">
+                        Step 1: Prepare Your "Ground Truth" (Before Class)
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 mb-5">
+                        To keep the Destroy phase rigorous, anchor the assignment to hard disciplinary standards that students must test the AI output against:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="rounded-xl border border-slate-200 bg-alabaster p-5">
+                            <h4 class="font-bold text-slate-900 text-base mb-2">STEM &amp; Sustainability</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Empirical equations, physical laws (e.g., thermodynamics), or peer-reviewed datasets.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-slate-200 bg-alabaster p-5">
+                            <h4 class="font-bold text-slate-900 text-base mb-2">Humanities &amp; Social Sciences</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Primary historical archives, conflicting theoretical frameworks, or demographic data.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-slate-200 bg-alabaster p-5">
+                            <h4 class="font-bold text-slate-900 text-base mb-2">Business, Law &amp; Policy</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Statutory texts, case law, financial constraints, or authentic funding/RFP templates.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Facilitate the 3-Phase CDR Cycle -->
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-5">
+                        Step 2: Facilitate the 3-Phase CDR Cycle
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- Phase 1: CREATE -->
+                        <div class="rounded-2xl border border-create-border/60 bg-create-light/30 p-6">
+                            <h4 class="text-lg font-bold text-slate-900 mb-4">
+                                <span class="font-mono text-xs font-bold uppercase px-2 py-0.5 rounded bg-create text-white mr-2">Phase 1</span>
+                                CREATE (Manual Blueprint → AI Rapid Prototype)
+                            </h4>
+                            <ol class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">1. Unassisted Mapping (15–20 mins):</strong> Students work on paper or a whiteboard to define core variables, arguments, or causal links (<code class="font-mono font-bold bg-slate-100 px-1 rounded">+</code> or <code class="font-mono font-bold bg-slate-100 px-1 rounded">−</code>) before opening any AI tool.
+                                </li>
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">2. AI Prototyping (10–15 mins):</strong> Students write a structured prompt instructing an LLM (e.g., Gemini, Claude, ChatGPT) to generate a working prototype (such as a single-file interactive simulation, policy matrix, or structured outline) based strictly on their manual blueprint.
+                                </li>
+                            </ol>
+                        </div>
+
+                        <!-- Phase 2: DESTROY -->
+                        <div class="rounded-2xl border border-destroy-border/60 bg-destroy-light/30 p-6">
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">
+                                <span class="font-mono text-xs font-bold uppercase px-2 py-0.5 rounded bg-destroy text-white mr-2">Phase 2</span>
+                                DESTROY (Human-in-the-Loop Audit &amp; Stress-Test)
+                            </h4>
+                            <p class="text-sm sm:text-base text-slate-700 mb-4">
+                                Students systematically try to break their AI-generated prototype across four checks:
+                            </p>
+                            <ol class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">1. Structural &amp; Factual Audit:</strong> Verify every link, citation, or formula against the original blueprint and primary sources. Catch AI hallucinations, miswired logic, or flipped relationships.
+                                </li>
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">2. Edge-Case &amp; Shock Testing:</strong> Push the model to extremes. What happens under unexpected stress (e.g., supply chain shocks, historical counter-examples, or budget cuts)? Where does the logic break down?
+                                </li>
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">3. Theoretical Critique:</strong> Introduce a new course reading or ethical lens. Ask: What populations, power dynamics, or unintended consequences did this initial model omit?
+                                </li>
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    <strong class="text-slate-900">4. AI Meta-Critique:</strong> Prompt the AI with: "Review this model. What important variables, relationships, or counterarguments may be missing?" Require students to log which AI suggestions they reject and justify why.
+                                </li>
+                            </ol>
+                        </div>
+
+                        <!-- Phase 3: RECREATE -->
+                        <div class="rounded-2xl border border-recreate-border/60 bg-recreate-light/30 p-6">
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">
+                                <span class="font-mono text-xs font-bold uppercase px-2 py-0.5 rounded bg-recreate text-white mr-2">Phase 3</span>
+                                RECREATE (Evidence-Based Reconstruction)
+                            </h4>
+                            <p class="text-sm sm:text-base text-slate-700 mb-4">
+                                Students rebuild their work to resolve the flaws uncovered during the audit:
+                            </p>
+                            <ul class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    • Integrate verified evidence, refine assumptions, and document trade-offs.
+                                </li>
+                                <li class="bg-white rounded-xl border border-slate-200 p-4">
+                                    • Require a <strong>Provenance &amp; Revision Log</strong> tagging what came from the AI (<span class="inline-block font-mono text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded">[AI]</span>), what came from peer-reviewed literature/data (<span class="inline-block font-mono text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 px-1.5 py-0.5 rounded">[Source]</span>), and what represents the team's own analytical judgment (<span class="inline-block font-mono text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 px-1.5 py-0.5 rounded">[Student]</span>).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 3: ADAPTING CDR ACROSS DISCIPLINES -->
+        <section id="part3" class="py-12 sm:py-16 border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">
+                    Part 3: Adapting CDR Across Disciplines
+                </h2>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="py-3.5 px-4 font-bold w-48">Discipline</th>
+                                <th class="py-3.5 px-4 font-bold">1. CREATE (Draft Artefact)</th>
+                                <th class="py-3.5 px-4 font-bold">2. DESTROY (Human Audit)</th>
+                                <th class="py-3.5 px-4 font-bold">3. RECREATE (Validated Output)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700 leading-relaxed">
+                            <tr>
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">Sustainability &amp; Sciences</td>
+                                <td class="py-4 px-4 align-top">Sketch a causal loop diagram on paper; prompt AI to build an interactive D3.js simulator.</td>
+                                <td class="py-4 px-4 align-top">Stress-test with extreme shocks; audit against physical limits and empirical literature.</td>
+                                <td class="py-4 px-4 align-top">Rebuild the simulation with calibrated parameters and a policy sensitivity analysis.</td>
+                            </tr>
+                            <tr class="bg-alabaster/70">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">Business &amp; Economics</td>
+                                <td class="py-4 px-4 align-top">Outline key market drivers; prompt AI to generate a market-entry financial model.</td>
+                                <td class="py-4 px-4 align-top">Test against historical downturns, regulatory hurdles, and unrealistic cost assumptions.</td>
+                                <td class="py-4 px-4 align-top">Deliver a revised strategy backed by verified industry benchmarks.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">History &amp; Humanities</td>
+                                <td class="py-4 px-4 align-top">Draft an interpretive thesis; prompt AI to generate a historiographical overview.</td>
+                                <td class="py-4 px-4 align-top">Audit against primary archives to expose hallucinations, anachronisms, and omitted voices.</td>
+                                <td class="py-4 px-4 align-top">Write a nuanced essay documenting what the AI misrepresented and why.</td>
+                            </tr>
+                            <tr class="bg-alabaster/70">
+                                <td class="py-4 px-4 font-bold text-slate-900 align-top">Law &amp; Public Policy</td>
+                                <td class="py-4 px-4 align-top">Map policy stakeholders; prompt AI to draft a legislative brief or contract clause.</td>
+                                <td class="py-4 px-4 align-top">Cross-check against actual statutes and case law to flag fabricated precedents or loopholes.</td>
+                                <td class="py-4 px-4 align-top">Produce a legally sound brief with verified statutory citations.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 4: PRACTICAL TIPS FOR FACULTY ADOPTION (Balanced 2x2 Grid of Natural-Height Cards) -->
+        <section id="part4" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8">
+                    Part 4: Practical Tips for Faculty Adoption
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1: Choose Your Scale -->
+                    <div class="rounded-2xl border border-slate-200 bg-alabaster p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">
+                            Choose Your Scale
+                        </h3>
+                        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <div class="rounded-xl bg-white border border-slate-200 p-4">
+                                <strong class="text-slate-900 block mb-1">Single Workshop (60–120 mins):</strong>
+                                Provide a pre-tested starter prompt so students generate a baseline model in 5 minutes, dedicating the bulk of class time to auditing and stress-testing.
+                            </div>
+                            <div class="rounded-xl bg-white border border-slate-200 p-4">
+                                <strong class="text-slate-900 block mb-1">Full Semester (10–13 Weeks):</strong>
+                                Have teams build one evolving model in Week 2, then Destroy and Recreate that same model every week using new course readings—culminating in an authentic capstone deliverable.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Weight the Rubric Toward Process -->
+                    <div class="rounded-2xl border border-slate-200 bg-alabaster p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">
+                            Weight the Rubric Toward Process
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            Allocate <strong>60–70% of the grade</strong> to the Destroy &amp; Recreate audit trail (errors caught, assumptions challenged, AI suggestions rejected, and metacognitive reflection) rather than the polished final product.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Keep a Technical Safety Net -->
+                    <div class="rounded-2xl border border-slate-200 bg-alabaster p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">
+                            Keep a Technical Safety Net
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            When running live AI code or simulation exercises, keep one working baseline file on your LMS so a syntax glitch never derails a student's conceptual progress.
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Use Real-Time Check-Ins -->
+                    <div class="rounded-2xl border border-slate-200 bg-alabaster p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
+                            Use Real-Time Check-Ins
+                        </h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                            Use colored index cards or quick digital polls (Red = need clarification, Yellow = unsure, Green = understand, Blue = insight to share) during lab time to spot conceptual bottlenecks early.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="rounded-xl bg-rose-50 border border-rose-300 px-3.5 py-2.5 text-rose-950 font-medium whitespace-normal">
+                                <strong class="font-bold text-rose-700">Red:</strong> Need clarification
+                            </div>
+                            <div class="rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-amber-950 font-medium whitespace-normal">
+                                <strong class="font-bold text-amber-700">Yellow:</strong> Unsure
+                            </div>
+                            <div class="rounded-xl bg-emerald-50 border border-emerald-300 px-3.5 py-2.5 text-emerald-950 font-medium whitespace-normal">
+                                <strong class="font-bold text-emerald-700">Green:</strong> Understand
+                            </div>
+                            <div class="rounded-xl bg-blue-50 border border-blue-300 px-3.5 py-2.5 text-blue-950 font-medium whitespace-normal">
+                                <strong class="font-bold text-blue-700">Blue:</strong> Insight to share
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATTRIBUTION & REFERENCES (Dedicated Full-Width Section at Bottom) -->
+        <section id="references" class="py-12 sm:py-16 bg-slate-900 text-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">
+                    Attribution &amp; References
+                </h2>
+
+                <ul class="space-y-5 text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
+                    <li class="rounded-2xl bg-slate-800/80 border border-slate-700 p-5 sm:p-6">
+                        <div class="mb-4">
+                            <strong class="text-white">CDR Pedagogical Framework:</strong> Developed by Dr. Jude H. Kurniawan. Open-access seminar materials and templates available at:
+                            <code class="font-mono text-xs sm:text-sm text-emerald-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-700 ml-1">judekurn.github.io/minicdr/index.html</code>
+                        </div>
+                        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                            <span>Open miniCDR Page (index.html) →</span>
+                        </a>
+                    </li>
+                    <li class="rounded-2xl bg-slate-800/80 border border-slate-700 p-5 sm:p-6">
+                        <strong class="text-white">Learning Science &amp; Automaticity:</strong> Alemán, L. (MIT Teaching + Learning Lab). <em>AI in Education: Navigating Teaching and Assessing Student Learning in the GenAI Era</em> (MIT Schwarzman College of Computing).
+                        <div class="mt-2">
+                            <a href="https://www.youtube.com/watch?v=514jG3jEnRA" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm text-blue-300 hover:text-blue-200 underline underline-offset-2">
+                                https://www.youtube.com/watch?v=514jG3jEnRA
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="rounded-xl bg-slate-800/50 border border-slate-700/80 px-5 py-4 text-xs sm:text-sm text-slate-300">
+                    (If you adapt this workflow or Bloom’s Taxonomy extension for your syllabus or teaching portfolio, please credit Dr. Jude H. Kurniawan.)
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
